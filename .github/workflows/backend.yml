@@ -1,0 +1,21 @@
+name: Backend CI
+
+on:
+  pull_request:
+    paths:
+      - "backend/**"
+      - ".github/workflows/backend.yml"
+
+jobs:
+  backend-ci:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate backend structure
+        run: |
+          echo "Validando backend..."
+          test -d backend
+          test -f backend/README.md
+          echo "Backend validado com sucesso"

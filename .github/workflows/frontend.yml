@@ -1,0 +1,21 @@
+name: Frontend CI
+
+on:
+  pull_request:
+    paths:
+      - "frontend/**"
+      - ".github/workflows/frontend.yml"
+
+jobs:
+  frontend-ci:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate frontend structure
+        run: |
+          echo "Validando frontend..."
+          test -d frontend
+          test -f frontend/README.md
+          echo "Frontend validado com sucesso"
